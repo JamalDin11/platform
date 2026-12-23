@@ -37,12 +37,12 @@
     "electron-squirrel-startup": "~1.0.0",
     "dotenv": "^16.4.5"
   },
-  "homepage": "https://huly.io/",
-  "productName": "Huly Desktop",
-  "description": "Huly Desktop experience",
+  "homepage": "",
+  "productName": "Atlas Workspace",
+  "description": "Atlas Workspace desktop experience",
   "build": {
-    "productName": "Huly",
-    "appId": "hc.hcengineering.Huly",
+    "productName": "Atlas Workspace",
+    "appId": "com.atlasworkspace.desktop",
     "directories": {
       "output": "deploy"
     },
@@ -51,32 +51,22 @@
     ],
     "mac": {
       "category": "public.app-category.utilities",
-      "artifactName": "Huly-macos-${version}-${arch}.${ext}",
+      "artifactName": "AtlasWorkspace-macos-${version}-${arch}.${ext}",
       "target": "default",
       "icon": "./src/AppIcon.icns",
       "hardenedRuntime": true,
       "entitlements": "./entitlements.mac.plist",
       "entitlementsInherit": "./entitlements.mac.plist",
-      "notarize": false,
-      "publish": {
-        "provider": "generic",
-        "url": "https://dist.huly.io",
-        "channel": "latest"
-      }
+      "notarize": false
     },
     "win": {
       "target": [
         "zip",
         "nsis"
       ],
-      "artifactName": "Huly-windows-${version}.${ext}",
+      "artifactName": "AtlasWorkspace-windows-${version}.${ext}",
       "verifyUpdateCodeSignature": false,
       "icon": "./src/AppIcon.ico",
-      "publish": {
-        "provider": "generic",
-        "url": "https://dist.huly.io",
-        "channel": "latest"
-      },
       "extraResources": [
         {
           "from": "./dist/ui/public/icons/",
@@ -93,19 +83,14 @@
       "uninstallerIcon": "./src/AppIcon.ico"
     },
     "linux": {
-      "artifactName": "Huly-linux-${version}.${ext}",
+      "artifactName": "AtlasWorkspace-linux-${version}.${ext}",
       "target": [
         "AppImage",
         "deb",
         "zip"
       ],
       "icon": "./src/AppIcon.png",
-      "category": "Utility",
-      "publish": {
-        "provider": "generic",
-        "url": "https://dist.huly.io",
-        "channel": "latest"
-      }
+      "category": "Utility"
     }
   },
   "keywords": [

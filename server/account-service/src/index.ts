@@ -185,7 +185,7 @@ export function serveAccount (measureCtx: MeasureContext, brandings: BrandingMap
   const extractCookieToken = (headers: IncomingHttpHeaders): string | undefined => {
     if (headers.cookie != null) {
       const cookies = headers.cookie.split(';')
-      const tokenCookie = cookies.find((cookie) => cookie.includes(AUTH_TOKEN_COOKIE))
+      const tokenCookie = cookies.find((cookie) => cookie.trim().startsWith(`${AUTH_TOKEN_COOKIE}=`))
       return tokenCookie?.split('=')[1]
     }
 

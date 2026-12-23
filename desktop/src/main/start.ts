@@ -279,6 +279,15 @@ function runTheApp (): void {
     if (isDev) {
       mainWindow.webContents.openDevTools()
     }
+    mainWindow.webContents.on('console-message', (_event, level, message, line, sourceId) => {
+      console.log('[renderer]', level, message, sourceId + ':' + line)
+    })
+    mainWindow.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL) => {
+      console.log('[did-fail-load]', errorCode, errorDescription, validatedURL)
+    })
+    mainWindow.webContents.on('render-process-gone', (_event, details) => {
+      console.log('[render-process-gone]', JSON.stringify(details))
+    })
     await mainWindow.loadFile(containerPagePath)
     addPermissionHandlers(mainWindow.webContents.session)
     handleAuthRedirects(mainWindow)
